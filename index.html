@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
 
@@ -55,40 +55,42 @@
 
   <!-- 2. About -->
   <section class="about" id="about" aria-label="關於我">
-    <div class="section-inner about__grid">
-      <div class="about__label-col">
-        <div class="about__sticky">
-          <p class="eyebrow reveal">關於我</p>
-          <h2 class="about__title reveal">從混亂中突圍的<br>跨領域轉職者，<br>我成為了我自己</h2>
+    <div class="section-inner">
+      <header class="about__head">
+        <p class="eyebrow reveal">關於我</p>
+        <h2 class="about__title reveal">從混亂中突圍的跨領域轉職者，<br>我成為了我自己</h2>
+      </header>
 
-          <div class="about__route reveal">
-            <p class="about__route-label">我的轉職路線</p>
-            <ol class="route">
-              <li class="route__stop route__stop--search">
-                <span class="route__place">美編、小編</span>
-                <span class="route__note">大學畢業後的第一段工作</span>
-              </li>
-              <li class="route__stop route__stop--search">
-                <span class="route__place">外貿協會</span>
-                <span class="route__note">花兩年轉讀商科，考到多益金色證書</span>
-              </li>
-              <li class="route__stop route__stop--found">
-                <span class="route__place">Omnichat</span>
-                <span class="route__role">Customer Success Associate → Principal Account Manager</span>
-                <span class="route__note">10 人加入到 200 人以上，輔導近 100 位客戶導入，含跨國 FMCG 零售品牌</span>
-              </li>
-              <li class="route__stop route__stop--found">
-                <span class="route__place">國泰資訊集團子公司</span>
-                <span class="route__role">客戶成功經理</span>
-                <span class="route__note">新創福利平台與集團策略專案導入、關鍵客戶營運</span>
-              </li>
-            </ol>
-          </div>
-        </div>
+      <div class="about__route reveal">
+        <p class="about__route-label">我的轉職路線</p>
+        <ol class="route">
+          <li class="route__stop route__stop--search">
+            <span class="route__place">美編、小編</span>
+            <span class="route__note">大學畢業後的第一段工作</span>
+          </li>
+          <li class="route__stop route__stop--search">
+            <span class="route__place">外貿協會</span>
+            <span class="route__note">花兩年轉讀商科，考到多益金色證書</span>
+          </li>
+          <li class="route__stop route__stop--found">
+            <span class="route__place">Omnichat</span>
+            <span class="route__role">Customer Success Associate → Principal Account Manager</span>
+            <span class="route__note">10 人加入到 200 人以上，輔導近 100 位客戶導入</span>
+          </li>
+          <li class="route__stop route__stop--found">
+            <span class="route__place">國泰資訊集團子公司</span>
+            <span class="route__role">客戶成功經理</span>
+            <span class="route__note">新創福利平台與集團策略專案導入、關鍵客戶營運</span>
+          </li>
+        </ol>
       </div>
-      <div class="about__content-col">
-        <div class="about__story reveal">
-          <p>如果你要為理想的自己想一句 slogan，那會是什麼？當年，這是我的職涯教練問我的一句話。</p>
+
+      <article class="about__story">
+        <div class="about__opening reveal">
+          <p class="about__lead">如果你要為理想的自己想一句 slogan，那會是什麼？</p>
+          <p class="about__lead-note">當年，這是我的職涯教練問我的一句話。</p>
+        </div>
+        <div class="about__body reveal">
           <p>從大學剛畢業渾渾噩噩做一段時間的美編、小編，到最後想讀商科而花兩年的時間進入外貿協會就讀，即使多益終於考到金色證書，身邊同儕紛紛進入大型硬體科技廠，當年的我依然不知道該做什麼而痛苦不已。</p>
           <p>好像遵循大家走的路，念好英文，做國外業務應該就會很快樂，但為什麼我找不到歸屬感與成就感呢？我挫折不已，也是第一次渴望尋求第三方專業的幫助，想了解我自己。</p>
           <p>當時的我心裡一直很猶豫，到底要做行銷還是應該要做業務呢？這樣的二分法讓我不知所措，也在因緣際會下，尋求軟體科技獵頭幫助我釐清職涯方向。當時她提供建議：可以想想你終極希望的目標是什麼，以及行銷跟業務不需要二分法，可以往結合兩者專長性質的行銷軟體科技業去發展看看。</p>
@@ -96,12 +98,12 @@
           <p>從只有 10 人的元老級員工加入，到最後離開時，前公司已經在香港、台灣、新加坡都有辦公室，員工也高達 200 人以上，並成為 WhatsApp、LINE 官方認證的技術合作夥伴。而我也從小小的 Customer Success Associate 到 Principal Account Manager，擁有跨國品牌客戶經營的經驗，而現今也在全台四大金融體系下的新創軟體服務。這可能是多年前的我想像不到的機會。</p>
           <p>這一段的經歷讓我了解到自我探索的重要性，有時候我們的不快樂或者卡住了，可能不只是薪酬的問題，每個人在每個階段的目標都不同，希望我能用我過往的客戶陪跑經驗，與大家一起走過一段，找到屬於大家的舞台與專屬的職涯組合，在自己的道路上發光發熱。</p>
         </div>
+      </article>
 
-        <blockquote class="about__belief reveal">
-          只要放在對的位子，每個人都能找到自己的一片天。<br>
-          將百家客戶的客戶成功顧問思維，轉化為「職涯客戶成功引導法」。
-        </blockquote>
-      </div>
+      <blockquote class="about__belief reveal">
+        <p>只要放在對的位子，每個人都能找到自己的一片天。</p>
+        <p class="about__belief-sub">將百家客戶的客戶成功顧問思維，轉化為「職涯客戶成功引導法」。</p>
+      </blockquote>
     </div>
   </section>
 

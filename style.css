@@ -295,33 +295,27 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- About ---------- */
-.about { padding: 96px 0; }
-.about__grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 64px;
-}
+.about { padding: 104px 0; }
+
+.about__head { margin-bottom: 64px; }
 .about__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
   color: var(--color-dark);
-  line-height: 1.45;
-  margin-bottom: 32px;
-}
-.about__sticky {
-  position: sticky;
-  top: 112px;
+  line-height: 1.5;
+  margin: 0;
 }
 
+/* 轉職路線：橫向時間軸 */
 .about__route-label {
   font-size: 0.78rem;
   letter-spacing: 0.18em;
   color: var(--color-primary);
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 24px;
+  gap: 14px;
+  margin: 0 0 28px;
 }
 .about__route-label::after {
   content: "";
@@ -329,52 +323,53 @@ a { color: inherit; text-decoration: none; }
   height: 1px;
   background: var(--color-border);
 }
-
 .route {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
 }
 .route__stop {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 0 0 26px 30px;
+  gap: 6px;
+  padding-top: 32px;
 }
-.route__stop:last-child { padding-bottom: 0; }
-/* 連接線 */
+/* 連接線：從圓點延伸到下一站 */
 .route__stop::before {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 14px;
-  bottom: -2px;
-  width: 1px;
+  top: 5px;
+  left: 11px;
+  right: -28px;
+  height: 1px;
   background: var(--color-border);
 }
 .route__stop:last-child::before { display: none; }
+.route__stop--found:not(:last-child)::before { background: rgba(184, 124, 111, 0.55); }
 /* 圓點：摸索期空心、找到舞台實心 */
 .route__stop::after {
   content: "";
   position: absolute;
+  top: 0;
   left: 0;
-  top: 5px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   border: 1px solid var(--color-primary);
   background: var(--color-bg);
+  box-sizing: border-box;
 }
 .route__stop--found::after {
   border-color: var(--color-accent);
   background: var(--color-accent);
 }
-.route__stop--found:not(:last-child)::before { background: rgba(184, 124, 111, 0.5); }
-
 .route__place {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 500;
   color: var(--color-dark);
   line-height: 1.4;
@@ -391,29 +386,81 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.65;
 }
 
-.about__belief {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--color-dark);
-  line-height: 1.85;
-  padding-left: 22px;
-  border-left: 2px solid var(--color-accent);
-  margin: 48px 0 0;
-}
-
+/* 故事：置中閱讀欄 */
 .about__story {
+  max-width: 680px;
+  margin: 96px auto 0;
+}
+.about__opening {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.about__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 500;
+  color: var(--color-dark);
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.about__lead::before { content: "「"; color: var(--color-accent); }
+.about__lead::after { content: "」"; color: var(--color-accent); }
+.about__lead-note {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.about__body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  font-size: 1rem;
-  line-height: 1.9;
+  gap: 20px;
+  font-size: 1.02rem;
+  line-height: 2;
   color: var(--color-text);
+}
+.about__body p { margin: 0; }
+
+/* 核心信念：置中收尾 */
+.about__belief {
+  max-width: 680px;
+  margin: 80px auto 0;
+  padding: 40px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+.about__belief p {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  color: var(--color-dark);
+  line-height: 1.7;
+  margin: 0;
+}
+.about__belief .about__belief-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-soft);
+  margin-top: 12px;
 }
 
 @media (max-width: 860px) {
-  .about__grid { grid-template-columns: 1fr; gap: 32px; }
-  .about__sticky { position: static; }
   .about { padding: 64px 0; }
+  .about__head { margin-bottom: 40px; }
+  .about__story { margin-top: 64px; }
+  .about__opening { text-align: left; }
+  .route { grid-template-columns: 1fr; gap: 0; }
+  .route__stop { padding: 0 0 26px 30px; }
+  .route__stop:last-child { padding-bottom: 0; }
+  .route__stop::before {
+    top: 14px;
+    left: 5px;
+    right: auto;
+    bottom: -2px;
+    width: 1px;
+    height: auto;
+  }
+  .route__stop::after { top: 5px; }
 }
 
 /* ---------- Services ---------- */
