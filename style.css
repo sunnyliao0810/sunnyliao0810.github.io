@@ -704,6 +704,96 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 40px;
 }
 
+/* 預約表單：深色區塊上的一張和紙卡片 */
+.booking {
+  width: 100%;
+  max-width: 680px;
+  text-align: left;
+  background: var(--color-bg-card);
+  padding: 44px 44px 40px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.booking__trap { position: absolute; left: -9999px; }
+.booking__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.field--group { border: 0; margin: 0; padding: 0; }
+.field__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  padding: 0;
+}
+.field__req {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--color-accent-deep);
+  margin-left: 6px;
+  letter-spacing: 0.08em;
+}
+.field__input {
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 11px 14px;
+  width: 100%;
+  transition: border-color 0.2s var(--ease);
+}
+textarea.field__input { resize: vertical; min-height: 120px; }
+.field__input::placeholder { color: #A89F94; }
+.field__input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(184, 124, 111, 0.16);
+}
+.booking__checks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.check input { accent-color: var(--color-accent); width: 16px; height: 16px; }
+.booking__submit { align-self: flex-start; margin-top: 6px; cursor: pointer; border: 0; }
+.booking__submit:disabled { opacity: 0.6; cursor: wait; }
+.booking__status { margin: 0; font-size: 0.95rem; color: var(--color-dark); line-height: 1.7; }
+.booking__status:empty { display: none; }
+.booking__status.is-error { color: var(--color-accent-deep); }
+
+.contact__alt {
+  margin-top: 28px;
+  font-size: 0.92rem;
+  color: var(--color-text-on-dark-soft);
+}
+.contact__alt a {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .booking { padding: 28px 20px; }
+  .booking__row { grid-template-columns: 1fr; }
+  .booking__submit { align-self: stretch; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 28px;

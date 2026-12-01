@@ -34,7 +34,7 @@
 ## 網站目標與行動
 
 - 主要目標：建立專業信任感，讓訪客相信 Sunny 的專業與陪伴方式，進而主動聯繫
-- 主要行動按鈕：「預約一對一職涯諮詢」，點擊後平滑滾動至聯絡區塊；聯絡區塊按鈕用 `mailto:e5200810@gmail.com` 直接喚醒郵件客戶端
+- 主要行動按鈕：「預約一對一職涯諮詢」，點擊後平滑滾動至聯絡區塊；聯絡區塊以 Netlify 預約表單為主，下方保留 `mailto:e5200810@gmail.com` 信箱連結
 
 ## 頁面結構（一頁式，依順序）
 
@@ -45,7 +45,7 @@
 3. **服務項目**：5 個方案卡片 — 公益體驗諮詢（$500 公益捐贈／25 分鐘）、精準突破（單次，NT$1,200／60 分鐘）、轉職全攻略（三次，NT$2,700，推薦 ⭐）、深度天賦陪跑（五次，NT$4,000，加贈紫微斗數解盤）、命盤解惑（獨立服務，NT$1,200／60 分鐘）；每個方案要有定價／時間、適合場景、核心交付價值
 4. **引導流程**：Step 01 理感並具的盲點盤點（CNC 牌卡＋紫微斗數）→ Step 02 軟體產業地圖精準對齊 → Step 03 客製化實踐計畫擬定 → Step 04 實戰人脈 Coffee Chat 機會
 5. **信任資產**：100+ 服務零售電商客戶經驗（含全球百大企業）；SaaS 深耕多年客戶成功經驗；CNC 認證職涯諮詢師證照＋30+ 小時實際諮詢經驗；跨產業人脈網絡（OmniChat MarTech、外貿協會科技大廠、國泰集團金融體系）
-6. **預約聯絡**：文案「停止一個人在迷惘中打轉。讓我用過往跨領域突圍的經驗，陪你一步步搭建屬於你的 SaaS 舞台。歡迎點擊信箱或直接來信，開啟一場溫暖而精準的職涯對話。」；聯絡方式為 Email `e5200810@gmail.com`（`mailto:` 連結），**不設常見問題（FAQ）區塊**，聯絡即以信件直接對話
+6. **預約聯絡**：文案「停止一個人在迷惘中打轉。讓我用過往跨領域突圍的經驗，陪你一步步搭建屬於你的 SaaS 舞台。歡迎點擊信箱或直接來信，開啟一場溫暖而精準的職涯對話。」；聯絡方式為 **Netlify 預約表單**（form name `booking`；必填：稱呼、Email、想預約的方案、你現在卡在哪裡；選填：目前職業／產業、年資、方便時段），表單下方保留 Email `e5200810@gmail.com`（`mailto:` 連結）給不想填表的人，**不設常見問題（FAQ）區塊**
 
 ## 文案規範
 
@@ -67,41 +67,28 @@
 
 ## 技術限制（硬性護欄，一定要遵守）
 
-- **純靜態多檔案網站**：`index.html` + `style.css` + `script.js`，圖片放在專案根目錄。可直接部署 GitHub Pages。
+- **純靜態多檔案網站**：`index.html` + `style.css` + `script.js`，圖片放在專案根目錄。部署在 Netlify（表單需要 Netlify 才能運作）。
 - **絕對不要使用 React／Vue／Next.js 等框架，不要 npm install、不要 build 步驟、不要打包工具。** 若 frontend-design 想搭框架，一律改回原生 HTML/CSS/JS。
 - **CSS、JS、圖片一律用相對路徑 `./`（例如 `./style.css`、`./photo.jpg`）**，可攜、穩定，不管部署在哪都不會壞。
 - 所有內容寫在單一頁面，用錨點連結切換段落。手機版需正常顯示。
 
-## 部署到 GitHub Pages（做完就上線，並在瀏覽器打開）
+## 部署（2026-12-01 起改用 Netlify，做完就上線，並在瀏覽器打開）
 
-這個專案的預期行為就是「做完自動上線、每次改自動更新」。使用者已於課前完成 GitHub 登入（`gh auth login`）。
-
-**首次部署（部署到「使用者主站」，網址沒有子目錄）：**
-
-1. 先取得 GitHub 帳號名：`OWNER=$(gh api user --jq .login)`。
-2. **repo 名稱一定要用 `<帳號>.github.io`**（例如帳號是 `oberonlai` → repo 叫 `oberonlai.github.io`）。這是 GitHub 的「使用者主站」特例，會服務在網域根、**網址沒有子目錄**（`https://<帳號>.github.io/`），不要用其他 repo 名（否則會變成 `/<repo>/` 子目錄）。不需要問使用者要 slug。
-3. 在專案資料夾依序執行（若已是 git repo 就跳過 init）：
-   ```
-   git init
-   git add -A
-   git commit -m "初始個人品牌網站"
-   gh repo create "$OWNER.github.io" --public --source=. --remote=origin --push
-   gh api --method POST "repos/$OWNER/$OWNER.github.io/pages" -f "source[branch]=main" -f "source[path]=/"
-   ```
-   （最後一行啟用 Pages；若回「已存在」的錯誤，忽略即可。）
-4. 網址為 `https://<帳號>.github.io/`（**沒有子目錄**）。**Pages 首次建置約需 1 分鐘**，用瀏覽器打開這個網址展示；若一開始 404，稍等後重整。
-   - 注意：每個 GitHub 帳號只能有一個 `<帳號>.github.io` 主站 repo。若使用者已經有這個 repo，就改成 push 到那個既有 repo（或提醒使用者），不要重建。
-   - **要打開的一定是這個 GitHub Pages 線上網址（`https://...github.io/...`），絕對不要在瀏覽器開本機的 `index.html`（`file://` 或本機路徑）。** 那個視窗對本機檔只會給「沒有樣式的靜態快照」，開了只會誤導。要看成果 = 開線上網址；本機檔一律不開。
+- 原始碼 repo：GitHub `sunnyliao0810/sunnyliao0810.github.io`（`main` 分支）。
+- 網站由 **Netlify 連結這個 GitHub repo** 自動部署：每次 push 到 `main`，Netlify 約 30–60 秒自動更新。
+- 改用 Netlify 的原因：聯絡區塊的預約表單是 Netlify Forms，只有部署在 Netlify 才收得到資料。GitHub Pages 上的舊網址表單無法運作，不要再拿它當預覽。
+- 表單送出的資料在 Netlify 後台 Forms → `booking` 查看，可在後台設定 Email 通知。
+- **要打開的一定是 Netlify 線上網址（`https://...netlify.app/` 或自訂網域）**，不要在瀏覽器開本機的 `index.html`（`file://`）。
 
 **之後每次修改都自動上線：**
 
 - 每次改完網站檔案，**自動執行** `git add -A && git commit -m "更新網站" && git push`，不用問使用者要不要 push——這是本專案已授權的預期行為。
-- Pages 約 30–60 秒後更新，請使用者重整瀏覽器即可看到最新版。
+- 改了 CSS／JS 時，把 `index.html` 裡 `./style.css?v=N`、`./script.js?v=N` 的版本號加 1，避免瀏覽器吃到舊快取。
 
 ## 不要起本機伺服器、不要自己做預覽檔
 
-- 預覽一律用 GitHub Pages 的網址，**不要起任何本機伺服器**（不要 `python -m http.server`、`php -S`、`npx serve`、`launch.json`），也不要做「暫時合併版」或任何臨時檔。
-- **不要在瀏覽器打開本機的 `index.html`（`file://`）來預覽**，也不要用電腦截圖去驗證本機檔——本機檔在這個瀏覽器視窗只會是沒樣式的快照。唯一的預覽方式是「部署後開 GitHub Pages 網址」。
+- 預覽一律用 Netlify 的線上網址，**不要起任何本機伺服器**（不要 `python -m http.server`、`php -S`、`npx serve`、`launch.json`），也不要做「暫時合併版」或任何臨時檔。
+- **不要在瀏覽器打開本機的 `index.html`（`file://`）來預覽**，也不要用電腦截圖去驗證本機檔——本機檔在這個瀏覽器視窗只會是沒樣式的快照。唯一的預覽方式是「部署後開 Netlify 網址」。
 
 ## 速度優先：一次生成就部署（重要）
 
